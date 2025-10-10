@@ -1,0 +1,10 @@
+{
+  "title": "State Management",
+  "pages": [
+    "index",
+    "zustand",
+    "redux-toolkit",
+    "recoil",
+    "xstate"
+  ]
+}

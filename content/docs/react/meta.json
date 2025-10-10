@@ -1,0 +1,12 @@
+{
+  "title": "React",
+  "pages": [
+    "index",
+    "pure-functions",
+    "react-hooks",
+    "modern-patterns", 
+    "state-management",
+    "component-libraries",
+    "framer-motion"
+  ]
+}

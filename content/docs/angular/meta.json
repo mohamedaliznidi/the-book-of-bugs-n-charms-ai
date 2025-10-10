@@ -1,0 +1,17 @@
+{
+  "title": "Angular",
+  "pages": [
+    "index",
+    "components",
+    "services",
+    "directives",
+    "pipes",
+    "forms",
+    "router",
+    "animations",
+    "rxjs",
+    "rxjs-reactive-programming",
+    "ngrx",
+    "angular-material"
+  ]
+}

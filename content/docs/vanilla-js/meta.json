@@ -1,0 +1,14 @@
+{
+  "title": "Vanilla JavaScript",
+  "pages": [
+    "index",
+    "loadash",
+    "axios",
+    "date-fns",
+    "moment",
+    "apexchart",
+    "p5js",
+    "threejs",
+    "gridstack"
+  ]
+}

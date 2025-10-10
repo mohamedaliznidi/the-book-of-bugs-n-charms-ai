@@ -1,0 +1,24 @@
+{
+  "title": "Grimoire",
+  "pages": [
+    "index",
+    "html",
+    "css",
+    "vanilla-js",
+    "typescript",
+    "react",
+    "angular",
+    "next",
+    "svelte",
+    "tailwind",
+    "testing",
+    "build-tools",
+    "design-patterns",
+    "dev-tools",
+    "git",
+    "deployment",
+    "ai-development",
+    "core-web-vitals",
+    "webassembly"
+  ]
+}

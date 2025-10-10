@@ -1,0 +1,13 @@
+{
+  "title": "CSS",
+  "pages": [
+    "index",
+    "selectors",
+    "units-and-functions",
+    "advanced-grid-layouts",
+    "transitions",
+    "animations",
+    "container-queries",
+    "organise-properties"
+  ]
+}

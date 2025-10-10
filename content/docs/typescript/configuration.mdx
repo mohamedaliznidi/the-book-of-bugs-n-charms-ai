@@ -1,0 +1,408 @@
+---
+title: The TypeScript Configuration Sorcery Codex
+description: >-
+  Master the mystical arts of TypeScript configuration and tooling setup,
+  including sacred tsconfig.json enchantments, compiler option sorcery,
+  and essential development tool integrations for powerful type-safe magic.
+
+---
+
+## The Ancient Knowledge
+
+The sacred `tsconfig.json` configuration scroll is the mystical heart of every TypeScript project, containing the ancient incantations that control how the TypeScript compiler transforms your magical spells into executable JavaScript. This powerful artifact defines the rules, transformations, and protective enchantments that govern your entire magical development realm.
+
+Through proper configuration mastery, you can harness the full power of TypeScript's type safety magic, optimize compilation performance, and create development environments that enhance your sorcerous productivity while protecting against the dark forces of runtime errors.
+
+## When to Cast This Spell
+
+1. **Project Foundation Rituals**: When establishing a new TypeScript magical project and need to define the fundamental compilation rules
+2. **Development Environment Enchantment**: Setting up powerful tooling integrations for enhanced magical productivity and code quality
+3. **Team Collaboration Sorcery**: Creating consistent development experiences across multiple sorcerers working on the same magical project
+4. **Performance Optimization Magic**: Fine-tuning compilation speed and output quality for large-scale magical applications
+
+## Your First Casting
+
+### The Basic Configuration Enchantment
+
+Begin your TypeScript journey with this fundamental configuration spell:
+
+```json
+{
+  "compilerOptions": {
+    // Target magical realm for compilation
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    
+    // Magical libraries to include
+    "lib": ["ES2020", "DOM"],
+    
+    // Output and source directories
+    "outDir": "./dist",
+    "rootDir": "./src",
+    
+    // Enable maximum protective enchantments
+    "strict": true,
+    
+    // Module interoperability magic
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+```
+
+This basic configuration provides a solid foundation for most TypeScript magical projects, enabling strict type checking while maintaining compatibility with modern JavaScript environments.
+
+### Essential Compiler Enchantments
+
+#### Target and Module Transformation Magic
+```json
+{
+  "compilerOptions": {
+    // JavaScript version to compile your spells into
+    "target": "ES2020", // ES5, ES2015, ES2017, ES2018, ES2019, ES2020, ES2021, ES2022, ESNext
+    
+    // Module system for organizing your magical spells
+    "module": "ESNext", // CommonJS, AMD, UMD, System, ES6/ES2015, ES2020, ESNext
+    
+    // How to resolve magical module imports
+    "moduleResolution": "node", // node, classic
+    
+    // Magical library files to include in your realm
+    "lib": ["ES2020", "DOM", "DOM.Iterable"]
+  }
+}
+```
+
+#### Strict Type Safety Protective Wards
+```json
+{
+  "compilerOptions": {
+    // Enable all protective type checking enchantments
+    "strict": true,
+    
+    // Individual protective spells (automatically enabled by "strict": true)
+    "noImplicitAny": true,           // Prevent dangerous 'any' type magic
+    "strictNullChecks": true,        // Protect against null/undefined curses
+    "strictFunctionTypes": true,     // Ensure function type safety
+    "strictBindCallApply": true,     // Validate bind/call/apply magic
+    "strictPropertyInitialization": true, // Ensure class properties are initialized
+    "noImplicitReturns": true,       // Require explicit return statements
+    "noImplicitThis": true,          // Prevent ambiguous 'this' context
+    "alwaysStrict": true             // Enable strict mode in all magical files
+  }
+}
+```
+
+#### Path Mapping and Module Resolution Sorcery
+```json
+{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["src/*"],
+      "@components/*": ["src/components/*"],
+      "@utils/*": ["src/utils/*"],
+      "@types/*": ["src/types/*"],
+      "@magic/*": ["src/magical-modules/*"]
+    },
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true
+  }
+}
+```
+
+## Advanced Sorcery
+
+### Realm-Specific Configuration Enchantments
+
+#### Node.js Server Magic Configuration
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": ["ES2020"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    
+    // Generate declaration files for magical library creation
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts"]
+}
+```
+
+#### React Component Magic Configuration
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "isolatedModules": true,
+    
+    // React JSX transformation magic
+    "jsx": "react-jsx",
+    "resolveJsonModule": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}
+```
+
+#### Magical Library Creation Configuration
+```json
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "lib": ["ES2018"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    
+    // Essential for magical library distribution
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
+}
+```
+
+### Package.json Spell Scripts
+
+#### Basic Magical Incantations
+```json
+{
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "type-check:watch": "tsc --noEmit --watch"
+  }
+}
+```
+
+#### Advanced Magical Workflow Scripts
+```json
+{
+  "scripts": {
+    "build": "npm run clean && tsc",
+    "build:watch": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "type-check:watch": "tsc --noEmit --watch",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "dev": "concurrently \"npm run build:watch\" \"npm run test:watch\""
+  }
+}
+```
+
+## Essential Development Tool Enchantments
+
+### ESLint Code Quality Protection Spells
+
+Install the protective ESLint enchantments:
+```bash
+yarn add -D eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
+```
+
+Create the `.eslintrc.json` protection ward:
+```json
+{
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+  },
+  "plugins": ["@typescript-eslint"],
+  "extends": [
+    "eslint:recommended",
+    "@typescript-eslint/recommended",
+    "@typescript-eslint/recommended-requiring-type-checking"
+  ],
+  "rules": {
+    "@typescript-eslint/no-unused-vars": "error",
+    "@typescript-eslint/no-explicit-any": "warn",
+    "@typescript-eslint/explicit-function-return-type": "off",
+    "@typescript-eslint/explicit-module-boundary-types": "off",
+    "@typescript-eslint/no-inferrable-types": "off",
+    "@typescript-eslint/no-non-null-assertion": "warn"
+  },
+  "env": {
+    "node": true,
+    "es6": true
+  }
+}
+```
+
+### Prettier Code Formatting Magic
+
+Install the formatting enchantments:
+```bash
+yarn add -D prettier eslint-config-prettier eslint-plugin-prettier
+```
+
+Create the `.prettierrc` formatting spell:
+```json
+{
+  "semi": true,
+  "trailingComma": "es5",
+  "singleQuote": true,
+  "printWidth": 80,
+  "tabWidth": 2,
+  "useTabs": false
+}
+```
+
+### VS Code Magical Development Environment
+
+Create `.vscode/settings.json` for enhanced magical powers:
+```json
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true,
+    "source.organizeImports": true
+  },
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.suggest.autoImports": true,
+  "typescript.updateImportsOnFileMove.enabled": "always"
+}
+```
+
+Recommended magical extensions in `.vscode/extensions.json`:
+```json
+{
+  "recommendations": [
+    "ms-vscode.vscode-typescript-next",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "bradlc.vscode-tailwindcss"
+  ]
+}
+```
+
+## Performance Optimization Sorcery
+
+### Compilation Speed Enhancement Spells
+```json
+{
+  "compilerOptions": {
+    // Skip type checking of declaration files for faster compilation
+    "skipLibCheck": true,
+    
+    // Enable incremental compilation magic
+    "incremental": true,
+    "tsBuildInfoFile": ".tsbuildinfo",
+    
+    // Optimize for build speed in development
+    "isolatedModules": true,
+    
+    // Use project references for large magical projects
+    "composite": true
+  }
+}
+```
+
+### Monorepo Project Reference Magic
+
+For large magical kingdoms with multiple projects:
+
+Root `tsconfig.json`:
+```json
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/utils" },
+    { "path": "./packages/ui" }
+  ]
+}
+```
+
+Individual package `tsconfig.json`:
+```json
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src/**/*"],
+  "references": [
+    { "path": "../utils" }
+  ]
+}
+```
+
+## Wisdom of the Ancients
+
+- **Strict Mode Always**: Enable strict TypeScript configuration to unlock maximum protective magic against runtime errors
+- **Path Mapping Clarity**: Use path mapping to create clean, maintainable import statements throughout your magical project
+- **Incremental Compilation**: Enable incremental compilation for faster development cycles in large magical applications
+- **Project References**: Use project references for monorepo architectures to optimize build performance and dependency management
+- **Tool Integration**: Integrate ESLint, Prettier, and VS Code extensions for a seamless magical development experience
+- **Environment-Specific Configs**: Create different configuration files for development, testing, and production magical environments
+
+## Common Curses & Their Remedies
+
+### Curse 1: The Module Resolution Nightmare
+When TypeScript cannot find your magical modules despite them existing in your project.
+
+**Counter-Spell:**
+Ensure your `moduleResolution` is set to `"node"` and configure proper path mapping in your `tsconfig.json`. Also verify that your bundler supports the same path mapping configuration.
+
+### Curse 2: The Slow Compilation Curse
+When TypeScript compilation becomes painfully slow, hindering your magical productivity.
+
+**Counter-Spell:**
+Enable `skipLibCheck`, use `isolatedModules`, consider project references for large codebases, and implement incremental compilation with proper `.tsbuildinfo` management.
+
+### Curse 3: The Import/Export Confusion Hex
+When mixing CommonJS and ES modules causes mystical import/export errors.
+
+**Counter-Spell:**
+Configure `esModuleInterop: true` and `allowSyntheticDefaultImports: true` in your TypeScript configuration to enable seamless module interoperability magic.

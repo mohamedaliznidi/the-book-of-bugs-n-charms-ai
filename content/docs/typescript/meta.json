@@ -1,0 +1,14 @@
+{
+  "title": "TypeScript",
+  "pages": [
+    "index",
+    "learning-path", 
+    "fundamentals",
+    "configuration",
+    "practical-examples",
+    "best-practices",
+    "advanced-patterns",
+    "common-pitfalls",
+    "references"
+  ]
+}
