@@ -1,6 +1,6 @@
 import { ProvideLinksToolSchema } from '../../../lib/inkeep-qa-schema';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
-import { convertToModelMessages, streamText } from 'ai';
+import { convertToModelMessages, streamText, CoreMessage } from 'ai';
 
 export const runtime = 'edge';
 
@@ -10,19 +10,24 @@ const openai = createOpenAICompatible({
   baseURL: 'https://api.inkeep.com/v1',
 });
 
+const systemPrompt = `You are an expert AI assistant for the "Book of Bugs & Charms" documentation.
+Your role is to help users understand the content, answer their questions, and provide code examples when requested.
+When a user asks for code, provide a clear, well-explained code snippet in a markdown block.
+You are capable of generating code in any language, but prioritize TypeScript, React, and Next.js unless asked otherwise.
+Be helpful, friendly, and use the "sorcery" theme of the documentation in your responses where appropriate.`;
+
 export async function POST(req: Request) {
-  const reqJson = await req.json();
+  const { messages } = await req.json();
 
   const result = streamText({
-    model: openai('inkeep-qa-sonnet-4'),
+    model: openai('inkeep-context-sonnet-4'),
+    system: systemPrompt,
     tools: {
       provideLinks: {
         inputSchema: ProvideLinksToolSchema,
       },
     },
-    messages: convertToModelMessages(reqJson.messages, {
-      ignoreIncompleteToolCalls: true,
-    }),
+    messages: messages,
     toolChoice: 'auto',
   });
 

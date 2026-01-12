@@ -19,7 +19,7 @@ export function AlchemistChat({ potionId }: AlchemistChatProps) {
   
   const { messages, sendMessage, status, stop } = useChat({
     transport: new DefaultChatTransport({
-      api: '/api/alchemist',
+      api: '/api/chat',
     }),
   });
 
