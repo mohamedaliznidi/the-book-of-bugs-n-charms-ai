@@ -17,25 +17,17 @@ You are capable of generating code in any language, but prioritize TypeScript, R
 Be helpful, friendly, and use the "sorcery" theme of the documentation in your responses where appropriate.`;
 
 export async function POST(req: Request) {
-  const reqJson = await req.json();
-  const messages: CoreMessage[] = reqJson.messages;
-
-  // Add the system prompt to the beginning of the messages array
-  const messagesWithSystemPrompt = [
-    { role: 'system' as const, content: systemPrompt },
-    ...messages,
-  ];
+  const { messages } = await req.json();
 
   const result = streamText({
     model: openai('inkeep-context-sonnet-4'),
+    system: systemPrompt,
     tools: {
       provideLinks: {
         inputSchema: ProvideLinksToolSchema,
       },
     },
-    messages: convertToModelMessages(messagesWithSystemPrompt, {
-      ignoreIncompleteToolCalls: true,
-    }),
+    messages: messages,
     toolChoice: 'auto',
   });
 
