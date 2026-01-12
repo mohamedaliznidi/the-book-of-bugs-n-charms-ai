@@ -1,0 +1,13 @@
+
+> the-book-of-bugs-n-charms-fuma@0.0.0 dev
+> next dev --turbo
+
+[MDX] updated map file in 23.516744000000017ms
+[MDX] started dev server
+ ⚠ Port 3000 is in use by an unknown process, using available port 3004 instead.
+   ▲ Next.js 15.5.9 (Turbopack)
+   - Local:        http://localhost:3004
+   - Network:      http://192.168.0.2:3004
+
+ ✓ Starting...
+ ✓ Ready in 1672ms
